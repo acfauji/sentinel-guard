@@ -111,7 +111,7 @@ impl LedgerEntry {
         let payload = serde_json::to_string(&payload).unwrap_or_else(|_| "{}".to_string());
         let mut hasher = Sha256::new();
         hasher.update(payload.as_bytes());
-        format!("{:x}", hasher.finalize())
+        hex::encode(hasher.finalize())
     }
 }
 
